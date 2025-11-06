@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primeros Auxilios Esenciales | Guía Profesional</title>
+    <link rel="icon" type="image/png" href="LOGO_SRT.png">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Paleta elegante y femenina */
+            --primary-bg: #F8F6F9;
+            --secondary-bg: #EDE8F5;
+            --text-color: #2C2438;
+            --accent-color: #7B68A6;
+            --accent-light: #A393C2;
+            --accent-lighter: #D4C4E0;
+            --card-bg: #ffffff;
+            --shadow: rgba(123, 104, 166, 0.15);
+            --shadow-hover: rgba(123, 104, 166, 0.25);
+            
+            /* Tipografía */
+            --title-font: 'Playfair Display', serif;
+            --body-font: 'Montserrat', sans-serif;
+            
+            /* Medidas */
+            --container-width: 1200px;
+            --header-height: 80px;
+            --border-radius: 16px;
+            --transition: 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 14px;
+        }
+
+        body {
+            font-family: var(--body-font);
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Navegación */
+        #main-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px var(--shadow);
+            z-index: 1000;
+            transition: all var(--transition);
+        }
+
+        .nav-container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: var(--title-font);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            transition: color var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            transition: width var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Cruz médica animada */
+        .medical-cross {
+            position: fixed;
+            top: 90px;
+            right: 20px;
+            width: 70px;
+            height: 70px;
+            z-index: 999;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .cross-vertical {
+            position: absolute;
+            width: 25px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-light));
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+            box-shadow: 0 4px 15px var(--shadow-hover);
+        }
+
+        .cross-horizontal {
+            position: absolute;
+            width: 70px;
+            height: 25px;
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-light));
+            top: 50%;
+            transform: translateY(-50%);
+            border-radius: 5px;
+            box-shadow: 0 4px 15px var(--shadow-hover);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        /* Hero Section */
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding-top: var(--header-height);
+        }
+
+        #background-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(163, 147, 194, 0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(123, 104, 166, 0.15) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-family: var(--title-font);
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            display: block;
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-top: 0.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: var(--text-color);
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-light));
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            letter-spacing: 1px;
+            box-shadow: 0 6px 20px var(--shadow-hover);
+            transition: all var(--transition);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--shadow-hover);
+        }
+
+        /* Content Section */
+        .content-section {
+            padding: 6rem 0;
+            max-width: var(--container-width);
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 0 2rem;
+        }
+
+        .section-icon {
+            display: inline-block;
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(123, 104, 166, 0.1), rgba(163, 147, 194, 0.1));
+            color: var(--accent-color);
+            font-size: 28px;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header h2 {
+            font-family: var(--title-font);
+            font-size: 3rem;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+        }
+
+        .section-intro {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            opacity: 0.8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Concepts Grid */
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+
+        .concept-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: 0 8px 24px var(--shadow);
+            transition: all var(--transition);
+            cursor: pointer;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .concept-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(163, 147, 194, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .concept-card:hover::before {
+            left: 100%;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px var(--shadow-hover);
+        }
+
+        .concept-card i {
+            font-size: 3.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            transition: transform var(--transition);
+        }
+
+        .concept-card:hover i {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .concept-card h3 {
+            font-family: var(--title-font);
+            font-size: 1.5rem;
+            color: var(--text-color);
+            margin-bottom: 0.8rem;
+        }
+
+        .concept-card p {
+            color: var(--text-color);
+            opacity: 0.8;
+            font-size: 1.05rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 36, 56, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            max-width: 800px;
+            max-height: 90vh;
+            margin: 0% auto;
+            overflow-y: auto;
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 3rem;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.4s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--accent-light);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .modal-close-btn:hover {
+            background: rgb(210, 14, 14);
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .modal-content h3 {
+            font-family: var(--title-font);
+            font-size: 2.2rem;
+            color: var(--accent-color);
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--accent-lighter);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .modal-icon {
+            font-size: 2rem;
+        }
+
+        .content-box {
+            background: linear-gradient(135deg, var(--primary-bg), var(--secondary-bg));
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .content-box h4 {
+            font-family: var(--title-font);
+            font-size: 1.4rem;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .content-box h4 i {
+            color: var(--accent-color);
+            font-size: 1.6rem;
+        }
+
+        .content-box p {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .content-box ul, .content-box ol {
+            padding-left: 2rem;
+            margin: 1rem 0;
+        }
+
+        .content-box li {
+            font-size: 1.05rem;
+            color: var(--text-color);
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+        }
+
+        .content-box ul li::marker {
+            color: var(--accent-color);
+        }
+
+        .content-box strong {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .warning-note {
+            background: linear-gradient(135deg, rgba(123, 104, 166, 0.1), rgba(163, 147, 194, 0.05));
+            border-left: 4px solid var(--accent-color);
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-radius: 10px;
+            font-style: italic;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            background: linear-gradient(135deg, #2C2438 0%, #3D3250 100%);
+            color: var(--primary-bg);
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-content h1 span {
+                font-size: 1.8rem;
+            }
+
+            .medical-cross {
+                width: 55px;
+                height: 55px;
+                top: 15px;
+                right: 15px;
+            }
+
+            .cross-vertical {
+                width: 20px;
+                height: 55px;
+            }
+
+            .cross-horizontal {
+                width: 55px;
+                height: 20px;
+            }
+
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+
+            .concepts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                padding: 2rem;
+                margin: 10% auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-content h1 span {
+                font-size: 1.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .modal-content h3 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav id="main-nav">
+        <div class="nav-container">
+            <div class="logo">Primeros Auxilios</div>
+            <div class="nav-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#conceptos">Contenido</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cruz médica animada -->
+    <div class="medical-cross">
+        <div class="cross-vertical"></div>
+        <div class="cross-horizontal"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="inicio">
+        <div id="background-image"></div>
+        <div class="hero-content">
+            <h1>
+                Primeros Auxilios
+                <span>El Arte de Salvar Vidas</span>
+            </h1>
+            <p class="hero-subtitle">
+                Capacitación profesional en atención de emergencias
+            </p>
+            <a href="#conceptos" class="cta-button">Comenzar Aprendizaje</a>
+        </div>
+    </section>
+
+    <!-- Sección de conceptos -->
+    <section class="content-section" id="conceptos">
+        <div class="section-header">
+            <div class="section-icon">
+                <i class="fas fa-heartbeat"></i>
+            </div>
+            <h2>Guía Completa de Primeros Auxilios</h2>
+            <p class="section-intro">
+                Aprende las técnicas fundamentales para actuar correctamente en situaciones de emergencia
+            </p>
+        </div>
+
+        <div class="concepts-grid">
+            <div class="concept-card" data-topic="emergencias">
+                <i class="fas fa-ambulance"></i>
+                <h3>Emergencias Médicas y Urgencias</h3>
+                <p>Diferencia entre emergencia y urgencia</p>
+            </div>
+
+            <div class="concept-card" data-topic="rcp">
+                <i class="fas fa-heartbeat"></i>
+                <h3>Reanimación Cardiopulmonar</h3>
+                <p>RCP y uso del DEA</p>
+            </div>
+
+            <div class="concept-card" data-topic="atragantamiento">
+                <i class="fas fa-hand-holding-medical"></i>
+                <h3>Atragantamiento</h3>
+                <p>Maniobra de Heimlich</p>
+            </div>
+
+            <div class="concept-card" data-topic="convulsiones">
+                <i class="fas fa-brain"></i>
+                <h3>Convulsiones</h3>
+                <p>Qué hacer y qué evitar</p>
+            </div>
+
+            <div class="concept-card" data-topic="quemaduras">
+                <i class="fas fa-fire-alt"></i>
+                <h3>Quemaduras</h3>
+                <p>Tratamiento inicial correcto</p>
+            </div>
+
+            <div class="concept-card" data-topic="generales">
+                <i class="fas fa-first-aid"></i>
+                <h3>Primeros Auxilios Generales</h3>
+                <p>Principios básicos y actuación</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div id="modal-content" class="modal-content">
+            <!-- El contenido se inyecta dinámicamente -->
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Guía de Primeros Auxilios | Con información de SRT</p>
+    </footer>
+
+    <script>
+        const cardData = {
+            'emergencias': {
+                title: 'Emergencias Médicas y Urgencias',
+                icon: 'fa-ambulance',
+                content: `
+                    <div class="content-box">
+                        <h4><i class="fas fa-exclamation-circle"></i> ¿Qué es una Emergencia?</h4>
+                        <p>Situación que compromete la vida y requiere acción inmediata. Ejemplos: hemorragia severa, pérdida de conciencia prolongada, electrocución, asfixia. <strong>El tiempo es la variable fundamental.</strong></p>
+                    </div>
+                    <div class="content-box">
+                        <h4><i class="fas fa-clock"></i> ¿Qué es una Urgencia?</h4>
+                        <p>Situación que requiere asistencia médica en un lapso reducido de tiempo, pero <strong>no implica riesgo inmediato de vida</strong>. Ejemplos: fractura simple, fiebre alta.</p>
+                    </div>
+                    <div class="content-box">
+                        <h4><i class="fas fa-list-check"></i> Situaciones que requieren intervención inmediata</h4>
+                        <ul>
+                            <li>Traumatismos o hemorragias severas</li>
+                            <li>Pérdida prolongada del conocimiento</li>
+                            <li>Accidentes de tránsito o caídas desde altura</li>
+                            <li>Electrocución y crisis convulsivas</li>
+                            <li>Asfixia o inmersión</li>
+                        </ul>
+                    </div>
+                `
+            },
+            'rcp': {
+                title: 'Reanimación Cardiopulmonar (RCP) y DEA',
+                icon: 'fa-heartbeat',
+                content: `
+                    <div class="content-box">
+                        <h4><i class="fas fa-heart"></i> Importancia de la RCP</h4>
+                        <p>La RCP aumenta la posibilidad de supervivencia de las víctimas en un 40%.</p>
+                    </div>
+                    <div class="content-box">
+                        <h4><i class="fas fa-list-ol"></i> Pasos Clave</h4>
+                        <ol>
+                            <li><strong>Seguridad de la Escena:</strong> Asegurarse de que el entorno no represente un riesgo (incendio, electrocución, etc.)</li>
+                            <li><strong>Comprobar Conciencia y Respiración:</strong> Verificar si la persona responde y respira normalmente</li>
+                            <li><strong>Llamar a Emergencias</strong> (o pedir a alguien que lo haga)</li>
+                            <li><strong>Iniciar Maniobras de RCP (Compresiones):</strong>
+                                <ul>
+                                    <li>Colocar el talón de una mano en el centro del tórax (esternón)</li>
+                                    <li>Poner la otra mano encima, manteniendo los dedos entrelazados</li>
+                                    <li>Mantener los brazos rectos y usar el peso del cuerpo</li>
+                                    <li>Comprimir fuerte y rápido (permitir que el tórax se expanda por completo)</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </div>
+                    <div class="content-box">
+                        <h4><i class="fas fa-bolt"></i> DEA (Desfibrilador Externo Automático)</h4>
+                        <p>El Desfibrilador Externo Automático, junto con la RCP, es crucial para la reanimación.</p>
+                    </div>
+                `
+            },
+            'atragantamiento': {
+                title: 'Atragantamiento - Maniobra de Heimlich',
+                icon: 'fa-hand-holding-medical',
+                content: `
+                    <div class="content-box">
+                        <h4><i class="fas fa-info-circle"></i> ¿Cuándo aplicarla?</h4>
+                        <p>Si la persona no puede toser o escupir el objeto, se debe practicar la <strong>Maniobra de Heimlich</strong> de inmediato.</p>
+                    </div>
+                    <div class="content-box">
+                        <h4><i class="fas fa-hands"></i> Técnica</h4>
+                        <ul>
+                            <li>Colocarse detrás de la persona</li>
+                            <li>Rodear con los brazos la cintura</li>
+                            <li>Cerrar el puño y colocarlo entre el ombligo y el esternón</li>
+                            <li>Sujetar el puño con la otra mano</li>
+                            <li>Realizar compresiones rápidas hacia adentro y arriba</li>
+                            <li>Repetir hasta que el objeto sea expulsado</li>
+                        </ul>
+                    </div>
+                `
+            },
+            'convulsiones': {
+                title: 'Convulsiones',
+                icon: 'fa-brain',
+                content: `
+                    <div class="content-box">
+                        <h4><i class="fas fa-eye"></i> Síntomas</h4>
+                        <ul>
+                            <li>Contracciones musculares</li>
+                            <li>Rigidez</li>
+                            <li>Pérdida de conocimiento</li>
+                            <li>Pérdida de control de esfínteres</li>
+                        </ul>
+                    </div>
+                    <div class="content-box">
+                        <h4><i class="fas fa-check-circle"></i> Recomendaciones</h4>
+                        <ul>
+                            <li><strong>Evitar que se lastime:</strong> Poner algo suave bajo la cabeza y mover objetos cercanos</li>
+                            <li>Controlar el tiempo que dure la crisis</li>
+                            <li>Aflojar la ropa</li>
+                            <li>Colocar a la persona de lado después de la crisis</li>
+                        </ul>
+                    </div>
+                    <div class="content-box warning-note">
+                        <h4><i class="fas fa-ban"></i> Lo que NO se debe hacer</h4>
+                        <ul>
+                            <li><strong>No sujetar</strong> a la persona</li>
+                            <li><strong>No intentar ponerle nada en la boca</strong> (no hay riesgo de que se trague la lengua)</li>
+                            <li>No dar agua ni medicamentos durante la crisis</li>
+                        </ul>
+                    </div>
+                `
+            },
+            'quemaduras': {
+                title: 'Primeros Auxilios ante Quemaduras',
+                icon: 'fa-fire-alt',
+                content: `
+                    <div class="content-box">
+                        <h4><i class="fas fa-procedures"></i> Primeros Auxilios Consisten en:</h4>
+                        <ol>
+                            <li>Tranquilizar a la víctima</li>
+                            <li>Retirar ropa, anillos, pulseras <strong>no adheridos</strong> a la lesión (la zona puede inflamarse)</li>
+                            <li><strong>Aplicar agua fría</strong> sobre la lesión durante 10-20 minutos</li>
+                            <li>Cubrir con un apósito limpio humedecido con agua</li>
+                            <li>Llamar al servicio de emergencias</li>
+                        </ol>
+                    </div>
+                    <div class="content-box warning-note">
+                        <h4><i class="fas fa-exclamation-triangle"></i> ¡IMPORTANTE!</h4>
+                        <p><strong>NO colocar:</strong></p>
+                        <ul>
+                            <li>Hielo directamente</li>
+                            <li>Cremas, pomadas o aceites</li>
+                            <li>Dentífrico</li>
+                            <li>Carne u otros remedios caseros</li>
+                        </ul>
+                    </div>
+                `
+            },
+            'generales': {
+                title: 'Primeros Auxilios Generales y Otros Casos',
+                icon: 'fa-first-aid',
+                content: `
+                    <div class="content-box">
+                        <h4><i class="fas fa-book-medical"></i> Principios Básicos</h4>
+                        <p>Nuestra rápida actuación es fundamental. El conocimiento y el entrenamiento nos brindan seguridad a la hora de actuar.</p>
+                        <ul>
+                            <li><strong>Proteger:</strong> Asegurar la escena para evitar más lesiones (la seguridad es primero).</li>
+                            <li><strong>Avisar:</strong> Llamar o hacer que alguien llame a emergencias (107/911).</li>
+                            <li><strong>Socorrer:</strong> Atender a la víctima según sus lesiones.</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-box">
+                        <h4><i class="fas fa-head-side-mask"></i> ACV (Accidente Cerebro Vascular)</h4>
+                        <p>Es vital reconocer rápidamente los síntomas (desviación de la comisura labial, debilidad en un lado del cuerpo, dificultad para hablar) y **llamar a emergencias inmediatamente**.</p>
+                    </div>
+
+                    <div class="content-box">
+                        <h4><i class="fas fa-pills"></i> Intoxicaciones</h4>
+                        <p>Intentar identificar la sustancia. **Nunca inducir el vómito** a menos que lo indique un profesional médico. Llamar a emergencias y al Centro de Toxicología.</p>
+                    </div>
+                    
+                    <div class="content-box warning-note">
+                        <h4><i class="fas fa-ban"></i> Pautas de Precaución General</h4>
+                        <ul>
+                            <li><strong>No mover</strong> a la víctima innecesariamente, especialmente si hay sospecha de trauma.</li>
+                            <li><strong>No dar de beber</strong> a una persona inconsciente o con sospecha de requerir cirugía.</li>
+                            <li><strong>No aplicar remedios caseros</strong> o ungüentos sin base médica.</li>
+                        </ul>
+                    </div>
+                `
+            }
+        };
+
+        // Lógica de JavaScript para abrir y cerrar modales
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('modal');
+            const modalContentContainer = document.getElementById('modal-content');
+            const conceptCards = document.querySelectorAll('.concept-card');
+            
+            // Función para cerrar el modal
+            const closeModal = () => {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Habilita el scroll
+            };
+
+            // Evento para cada tarjeta
+            conceptCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const topic = card.getAttribute('data-topic');
+                    const data = cardData[topic];
+
+                    if (data) {
+                        // Construye el contenido HTML del modal
+                        modalContentContainer.innerHTML = `
+                            <button class="modal-close-btn" id="close-btn"><i class="fas fa-times"></i></button>
+                            <h3><i class="modal-icon fas ${data.icon}"></i> ${data.title}</h3>
+                            ${data.content}
+                        `;
+
+                        // Muestra el modal
+                        modal.style.display = 'flex';
+                        document.body.style.overflow = 'hidden'; // Evita el scroll en el body
+
+                        // Agrega el evento de cerrar al nuevo botón 'X'
+                        document.getElementById('close-btn').addEventListener('click', closeModal);
+                    }
+                });
+            });
+
+            // Cierre al hacer clic fuera del contenido del modal
+            window.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+
+            // Cierre con la tecla ESC
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
